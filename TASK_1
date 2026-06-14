@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Landing Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0a0a1f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Loading Screen */
+.loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#050510;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:.8s;
+}
+
+.loader h1{
+    color:#fff;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.5;}
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    transition:.4s;
+    backdrop-filter:blur(15px);
+}
+
+nav.scrolled{
+    background:rgba(12,12,35,.9);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    padding:12px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    position:relative;
+    transition:.3s;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#6c63ff;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#8f8aff;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.menu{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:linear-gradient(#6c63ff,#00c3ff);
+    filter:blur(200px);
+    opacity:.25;
+    animation:rotate 20s linear infinite;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.hero-content{
+    z-index:2;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#ccc;
+}
+
+.buttons{
+    margin-top:35px;
+}
+
+.btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.4s;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#6c63ff,#00c3ff);
+    color:white;
+}
+
+.btn-secondary{
+    background:transparent;
+    border:1px solid #6c63ff;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(108,99,255,.4);
+}
+
+/* Sections */
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+    font-size:2.5rem;
+}
+
+/* Glass Cards */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 10px 30px rgba(108,99,255,.4);
+}
+
+.card h3{
+    margin:15px 0;
+}
+
+.icon{
+    font-size:40px;
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-img{
+    height:350px;
+    border-radius:20px;
+    background:linear-gradient(45deg,#6c63ff,#00c3ff);
+}
+
+.about p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+/* Projects */
+.project{
+    overflow:hidden;
+    position:relative;
+}
+
+.project img{
+    width:100%;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.project:hover img{
+    transform:scale(1.1);
+}
+
+/* Contact */
+.contact-form{
+    max-width:700px;
+    margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    color:white;
+}
+
+.contact-form button{
+    width:100%;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(45deg,#14143d,#1b1b52);
+}
+
+/* Back To Top */
+.top-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#6c63ff;
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+
+/* Animation */
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    position:absolute;
+    top:80px;
+    left:-100%;
+    flex-direction:column;
+    width:100%;
+    background:#111;
+    padding:30px;
+    transition:.4s;
+}
+
+.nav-links.active{
+    left:0;
+}
+
+.menu{
+    display:block;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+<h1>Loading...</h1>
+</div>
+
+<nav id="navbar">
+<div class="logo">NovaUI</div>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Build Amazing Digital Experiences</h1>
+<p>
+Modern web solutions crafted with creativity and innovation.
+</p>
+
+<div class="buttons">
+<button class="btn btn-primary">Get Started</button>
+<button class="btn btn-secondary">View Projects</button>
+</div>
+</div>
+</section>
+
+<section id="services">
+<h2 class="section-title hidden">Features</h2>
+
+<div class="grid">
+<div class="card hidden">
+<div class="icon">📱</div>
+<h3>Responsive Design</h3>
+<p>Perfect experience across all devices.</p>
+</div>
+
+<div class="card hidden">
+<div class="icon">⚡</div>
+<h3>Fast Performance</h3>
+<p>Optimized code and blazing-fast loading.</p>
+</div>
+
+<div class="card hidden">
+<div class="icon">🎨</div>
+<h3>Modern UI/UX</h3>
+<p>Beautiful interfaces with smooth interactions.</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title hidden">About Us</h2>
+
+<div class="about">
+<div class="about-img hidden"></div>
+
+<div class="hidden">
+<h3>We Create Premium Web Experiences</h3>
+<br>
+<p>
+We design and develop modern digital products with
+beautiful interfaces, responsive layouts and
+high-performance solutions.
+</p>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title hidden">Projects</h2>
+
+<div class="grid">
+<div class="project hidden">
+<img src="https://picsum.photos/500/300?1">
+</div>
+
+<div class="project hidden">
+<img src="https://picsum.photos/500/300?2">
+</div>
+
+<div class="project hidden">
+<img src="https://picsum.photos/500/300?3">
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title hidden">Contact Us</h2>
+
+<form class="contact-form hidden" id="contactForm">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button class="btn btn-primary" type="submit">
+Send Message
+</button>
+</form>
+</section>
+
+<footer>
+<h3>NovaUI</h3>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<button class="top-btn" id="topBtn">↑</button>
+
+<script>
+
+// Loader
+window.addEventListener("load",()=>{
+document.querySelector(".loader").style.opacity="0";
+setTimeout(()=>{
+document.querySelector(".loader").style.display="none";
+},800);
+});
+
+// Navbar Scroll
+window.addEventListener("scroll",()=>{
+let nav=document.getElementById("navbar");
+
+if(window.scrollY>50){
+nav.classList.add("scrolled");
+}else{
+nav.classList.remove("scrolled");
+}
+
+// Top Button
+document.getElementById("topBtn").style.display=
+window.scrollY>300 ? "block":"none";
+});
+
+// Back To Top
+document.getElementById("topBtn").onclick=()=>{
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+};
+
+// Mobile Menu
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("active");
+}
+
+// Scroll Reveal
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+// Contact Form
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+alert("Message Sent Successfully!");
+this.reset();
+});
+
+</script>
+
+</body>
+</html>
